@@ -7,8 +7,8 @@ import app from "./index.js";
 //    console.log(`Server running on port ${port}`);
 //});
 
-const server = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server is running on port ${PORT}`);
+const server = app.listen(port, '0.0.0.0', () => {
+    console.log(`Server is running on port ${port}`);
     console.log(`Listening on 0.0.0.0 (all interfaces)`);
     console.log(`CORS enabled for: ${process.env.FRONTEND_URL}`);
 });
