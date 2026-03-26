@@ -25,6 +25,11 @@ app.options('*', cors({
 
 console.log('CORS configured to accept requests from:', FRONTEND_URL);
 
+app.use((req, res, next) => {
+    console.log(`📨 ${req.method} ${req.path} - Origin: ${req.headers.origin || 'none'}`);
+    next();
+});
+
 app.use(express.json());
 app.use('', routes);
 
