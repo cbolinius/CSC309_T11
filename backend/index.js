@@ -10,9 +10,14 @@ const app = express();
 const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
 
 app.use(cors({
-  origin: FRONTEND_URL,
-  credentials: true,
+    origin: FRONTEND_URL,
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    optionsSuccessStatus: 200
 }));
+
+console.log('CORS configured to accept requests from:', FRONTEND_URL);
 
 app.use(express.json());
 app.use('', routes);
